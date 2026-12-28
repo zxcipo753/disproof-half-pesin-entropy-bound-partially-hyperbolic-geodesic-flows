@@ -1,0 +1,28 @@
+{
+  "title": "Failure of the half-Pesin entropy bound for quantum limits of partially hyperbolic geodesic flows",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>In each real dimension 2m with m ≥ 2, a fixed smooth metric on a closed manifold has a globally partially hyperbolic contact geodesic flow and a quantum limit of exact Laplace eigenfunctions with Kolmogorov–Sinai entropy at most 2. The mean sum of all positive Lyapunov exponents is 3m − 1. In dimension four the entropy is therefore at most 2, strictly below 5/2. The ratio is at most 2/(3m − 1), so the best dimension-independent lower coefficient is zero.</p><p>The eigenfunctions concentrate on the unit cotangent bundle of a totally geodesic surface. Normal Jacobi fields contribute to the ambient Lyapunov sum while entropy is bounded by the intrinsic surface dynamics. Comparing the derivatives of radial Dirichlet and global eigenvalues selects exact eigenfunctions for one fixed metric. The examples are non-Anosov and leave open the universal strict entropy gap for Anosov geodesic flows.</p>",
+  "keywords": [
+    "quantum limits",
+    "Laplace eigenfunctions",
+    "Kolmogorov–Sinai entropy",
+    "Lyapunov exponents",
+    "partial hyperbolicity",
+    "geodesic flows",
+    "spectral geometry"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,611 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.28in,textheight=9.06in,centering,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+ pdftitle={Failure of the half-Pesin entropy bound for quantum limits of partially hyperbolic geodesic flows},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Spectral geometry and dynamical systems}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\HK}{h_{\mathrm{KS}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\gzero}{g_{\mathrm{sym}}}
+\newcommand{\gbar}{\bar g_R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{\vspace{-1.7em}\Large\bfseries
+Failure of the half-Pesin entropy bound for quantum limits\\
+of partially hyperbolic geodesic flows}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+\begin{abstract}
+In every real dimension $2m\ge4$ we construct a fixed smooth metric on a closed manifold whose geodesic flow is globally partially hyperbolic and contact. A sequence of exact Laplace eigenfunctions has a quantum limit $\mu$ with Kolmogorov--Sinai entropy at most $2$ and mean sum of positive Lyapunov exponents $D_\mu=3m-1$. The four-dimensional example gives \mbox{$\HK(\mu)\le 2<5/2=D_\mu/2$}. The estimate \mbox{$\HK(\mu)/D_\mu\le 2/(3m-1)$} rules out every dimension-independent positive coefficient. The limit is carried by the unit cotangent bundle of a totally geodesic surface. A comparison of eigenvalue derivatives in two moving spectra transfers concentration from a radial Dirichlet problem to exact eigenfunctions. The flows are non-Anosov. The universal strict gap above half entropy for Anosov geodesic flows remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An expanding direction transverse to an invariant submanifold contributes to the Lyapunov spectrum of a measure carried by that submanifold. The entropy, however, is determined by the dynamics within the submanifold. Can a sequence of Laplace eigenfunctions concentrate entirely on such a set when the geodesic flow has uniformly expanding and contracting directions everywhere?
+
+Let $G^s$ be the unit-speed geodesic flow of a smooth closed Riemannian manifold $(M,g)$ on $X=S^*M$. For a flow-invariant probability $\mu$ put
+\begin{equation}\label{eq:entropy}
+ \HK(\mu)=h_\mu(G^1),\qquad
+ D_\mu=\int_X\sum_{\lambda_i(x)>0}\lambda_i(x)\,\dd\mu(x).
+\end{equation}
+We use natural logarithms and count the Lyapunov exponents of $DG^s$ on $TX$ with multiplicity. Ruelle's inequality gives $\HK(\mu)\le D_\mu$ \cite{Ru}. By the \emph{half-Pesin bound} we mean the lower bound $\HK(\mu)\ge D_\mu/2$ for quantum limits. The choice of the full ambient sum in \eqref{eq:entropy} is essential.
+
+A quantum limit is a measure obtained, for some $h_j\to0^+$, from
+\[
+ -h_j^2\Delta_g u_j=u_j,\qquad \|u_j\|_{L^2(M,g)}=1,\qquad
+ \langle\operatorname{Op}_{h_j}(a)u_j,u_j\rangle
+ \longrightarrow \int_X a\,\dd\mu
+\]
+for every $a\in C_c^\infty(T^*M)$. Here $\Delta_g=\operatorname{div}_g\nabla$ and one may use any standard semiclassical quantization. The metric is the same for the entire sequence.
+
+We identify unit tangent and cotangent bundles by the metric. For an embedded surface $S$ we view $S^*S$ inside $S^*M$ by extending covectors by zero on the normal space. If $S$ is totally geodesic this set is invariant, and the dynamics there depend only on the induced metric.
+
+\begin{theorem}\label{thm:main}
+For every integer $m\ge2$ there exist a connected closed manifold $M$ of real dimension $2m$, a smooth Riemannian metric $g$, and a closed embedded totally geodesic surface $S\subset M$ of curvature $-4$ with the following properties.
+\begin{enumerate}
+\item The geodesic flow is the Reeb flow of the canonical contact form on $S^*M$. It is partially hyperbolic on all of $S^*M$, with one-dimensional strong stable and strong unstable bundles, and is not Anosov.
+\item There is a sequence of real normalized Laplace eigenfunctions of frequencies tending to infinity such that all its quantum limits are carried by $S^*S\subset S^*M$.
+\item Along $S^*S$ the transverse Lyapunov exponents are $\pm2$ once each and $\pm3/2$ each with multiplicity $2m-2$. Every limit in part~2 satisfies
+\begin{equation}\label{eq:main}
+ \HK(\mu)\le 2,\qquad D_\mu=3m-1,\qquad
+ \frac{\HK(\mu)}{D_\mu}\le\frac{2}{3m-1}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The set $S^*S$ is uniformly hyperbolic for the ambient flow, as the explicit Jacobi fields in Lemma~\ref{lem:rates} will show. In particular the failure in dimension four,
+\[
+                  \HK(\mu)\le2<\frac52=\frac{D_\mu}{2},
+\]
+occurs with no zero transverse exponent on the support.
+
+\begin{corollary}\label{cor:zero}
+The largest constant $c$ for which $\HK(\mu)\ge cD_\mu$ for every quantum limit of every globally partially hyperbolic geodesic flow in arbitrary dimension is zero.
+\end{corollary}
+\begin{proof}
+Entropy is nonnegative. Given $c>0$, choose $m$ with $3m-1>2/c$ and apply Theorem~\ref{thm:main}.
+\end{proof}
+
+The sharpness here concerns the coefficient uniform in dimension. We do not determine the infimum in a fixed dimension or the entropy of the particular measure on $S^*S$. A bound using only the strong unstable determinant would count just the rate $2$ in this example.
+
+\subsection{The Anosov question and the role of the metric}
+
+For Anosov geodesic flows, the unstable Jacobian formulation of the half bound appears in Anantharaman and Nonnenmacher \cite[(1.5)]{AN} and Anantharaman, Koch and Nonnenmacher \cite{AKN}. The half bound holds in constant negative curvature \cite[Theorem~1.2]{AN} and, by work of Rivi\`ere, on Anosov surfaces \cite{Riv}. In this setting the positive sum in \eqref{eq:entropy} integrates to the mean logarithmic unstable Jacobian. Our separate preprint \cite{PW} treats the non-strict Anosov inequality. No result from that preprint enters the argument below.
+
+Here we test the extension obtained by retaining all positive exponents when uniform hyperbolicity is weakened to partial hyperbolicity. The examples leave open the universal strict Anosov gap question. Does every prescribed closed Anosov metric admit an $\varepsilon(M,g)>0$ such that
+\[
+             \HK(\mu)\ge \tfrac12 D_\mu+\varepsilon(M,g)
+\]
+for every one of its quantum limits?
+
+The distinction between a symmetric metric and a deformation of it is particularly relevant. On a compact complex hyperbolic quotient, Athreya, Dyatlov and Miller \cite[Theorem~1.3]{ADM} show that the support of a quantum limit contains the unit cotangent bundle of a compact immersed totally geodesic complex submanifold, possibly the whole manifold. We start with such a quotient and a complex curve. We change the metric near the curve to obtain concentration on its unit bundle. This construction has no implication for full support on the original quotient.
+
+\subsection{How to separate entropy from expansion}
+
+With holomorphic sectional curvature $-4$, a complex geodesic is a real surface of curvature $-4$. Along it the fastest Jacobi expansion has rate $2$ and is tangent to the surface. Each normal rate is $1$. In dimension four the ambient sum is then $2+1+1=4$, so the surface entropy bound $2$ alone would give no strict violation. Raising both normal rates to $3/2$ makes the sum $5$ while keeping each of them below the fast rate. The same choice works in every higher complex dimension.
+
+The geometry must also produce a quantum limit. We change the horizontal metric in a normal tube so that a separated radial potential has a maximum at the core, a simple return to the same value, and a forbidden collar farther out. The transition passes through positive mixed curvature. The construction of partially hyperbolic geodesic flows by local deformation goes back to Carneiro and Pujals \cite[Theorems~A and B]{CP}. For a related conformal construction see \cite{dJ}. Section~\ref{sec:ph} proves domination directly for our tube, including geodesics that stay in the transition region for a long time.
+
+Concentration at unstable orbits in separable systems has classical precedents in the work of Colin de Verdi\`ere and Parisse \cite{CdVP} and in the examples discussed in \cite[pp.~2313--2314]{EN}. In our radial problem the limiting density away from the core would have a nonintegrable singularity there. This forces concentration. Cutting off in the forbidden collar then gives exponentially accurate quasimodes.
+
+Even this accuracy alone does not identify an exact eigenfunction with the required mass distribution. Hassell's work on billiards \cite{H} illustrates the use of spectral variation in this problem. We vary the metric conformally by a function vanishing precisely on $S$. Both the radial Dirichlet levels and the closed-manifold levels move. We bound the variation of their slopes through sums of ordered eigenvalues, then compare slopes whenever two levels are very close. The estimate holds for all pairs at once outside a summable family of exceptional sets. It permits the choice of a single metric before taking any quantum limit.
+
+\section{A tube around a complex geodesic}\label{sec:tube}
+
+Write $d=2m$ and $k=d-2$. We first construct the surface and describe normal coordinates. All modifications will be invariant under unitary changes of normal frame. This is what allows separation of a radial channel even when the normal bundle has holonomy.
+
+\subsection{An embedded curve}
+
+\begin{lemma}\label{lem:curve}
+For each $m\ge2$ there is a compact complex hyperbolic $m$-manifold $(M,\gzero)$ containing a closed embedded totally geodesic complex curve $S$.
+\end{lemma}
+\begin{proof}
+Let $F=\mathbb Q(\sqrt2)$, $E=F(i)$ and let $H$ be the Hermitian form over $E/F$ with diagonal $(-\sqrt2,1,\ldots,1)$. It has signature $(m,1)$ at the chosen real place of $F$ and is definite at the other. A nonzero isotropic vector over $E$ would remain nonzero at the definite place. Thus $H$ is anisotropic. The arithmetic lattice theorem and compactness criterion of Borel and Harish-Chandra \cite{BHC}, applied to the restriction of scalars of $\operatorname{SU}(H)$, give a cocompact integral lattice at the indefinite place. Indeed the group is semisimple of $F$-rank zero and the other real factor is compact. The same argument on the first two coordinates gives a cocompact lattice on the corresponding complex line $L$ in complex hyperbolic space.
+
+For torsion-freeness, represent the integral matrices on the underlying $\mathbb Z$-lattice and take the finite-index subgroup $\Gamma$ congruent to $I$ modulo $3$. Indeed a nontrivial element of finite order would give one of prime order $p$, say $I+3^j A$ with $j\ge1$ and $A$ nonzero modulo $3$. For $p\ne3$ its $p$th power differs from $I$ modulo $3^{j+1}$, and for $p=3$ it differs modulo $3^{j+2}$, by binomial expansion.
+
+The group $\Gamma$ acts freely since point stabilizers are compact and $\Gamma$ is discrete. Its stabilizer $\Lambda$ of $L$ still contains a finite-index subgroup of the line lattice and acts cocompactly on $L$. Choose a compact $K\subset L$ with $\Lambda K=L$. Proper discontinuity makes
+\[
+        \{\gamma\in\Gamma\setminus\Lambda:\gamma K\cap K\ne\varnothing\}
+\]
+finite. The elements of $\Lambda$ preserve the first coordinate two-plane and its orthogonal complement. Each element in the displayed set has at least one nonzero off-block entry. Reduce the integral matrices modulo a prime ideal avoiding one such entry for each of these finitely many elements. The inverse image $\Gamma'$ of the block diagonal subgroup has finite index, contains $\Lambda$, and omits the displayed set.
+
+If $\gamma L\cap L\ne\varnothing$ for $\gamma\in\Gamma'$, multiplying $\gamma$ on the left and right by elements of $\Lambda$ brings a point of intersection and its preimage into $K$. The resulting element must lie in $\Lambda$, hence so does $\gamma$. The compact surface $\Lambda\backslash L$ therefore embeds in the quotient by $\Gamma'$.
+\end{proof}
+
+\subsection{The metric in normal coordinates}
+
+Normalize $\gzero$ to have holomorphic sectional curvature $-4$ and write $g_S$ for the induced metric of curvature $-4$. Use the normal exponential map on a disk bundle about $S$, with projection $\pi$, radius $r$ and unit normal $\omega$. The normal connection gives horizontal lifts and is unitary since the complex structure $J$ is parallel and $S$ is complex and totally geodesic. On the vertical unit sphere let $\vartheta$ be the round dual of $J\omega$ and let $g_\perp$ be the round metric on its orthogonal complement, extended by zero on $J\omega$. We extend both tensors by zero in the radial and horizontal directions. Then
+\begin{equation}\label{eq:tube}
+ \gzero=\dd r^2+\sinh^2 r\,g_\perp
+       +\sinh^2 r\cosh^2 r\,\vartheta^2+\cosh^2 r\,\pi^*g_S .
+\end{equation}
+For $k=2$ the $g_\perp$ term is absent.
+
+Indeed, for a unit vector $v$ the complex space form curvature tensor gives
+\[
+     R_{\gzero}(Y,v)v=-Y-3\langle Y,Jv\rangle Jv\qquad (Y\perp v).
+\]
+Along a radial geodesic the eigenspaces are parallel. A horizontal Jacobi field starts with tangent value and zero derivative, hence has factor $\cosh r$. An angular field starts with zero value and prescribed derivative. Its factors are $\sinh(2r)/2$ along $J\omega$ and $\sinh r$ on the remaining directions. Orthogonality gives \eqref{eq:tube}.
+
+\subsection{A horizontal coefficient with a turning point}
+
+Choose a smooth function $a$ on $\R$ taking successive constant values $9/4,-1,1$, with the first and last on half-lines and the middle on a nonempty interval. Between these regions it decreases and then increases, with nonzero derivative in the interior of each transition. Require
+\begin{equation}\label{eq:profile}
+       a(s)=1\quad(s\ge0),\qquad
+       -1\le a\le 9/4,\qquad |a'|,\ |a''|\le 1/20 .
+\end{equation}
+Such steps are obtained by integrating a positive smooth bump with flat ends, rescaling the argument by a sufficiently small factor and translating. End the last transition strictly before zero. Fix $s_b$ in the interior of the negative plateau.
+
+For $R>0$ small enough that $r\le2R$ is inside the tube, replace $\cosh^2r$ in the horizontal term by
+\begin{equation}\label{eq:F}
+       F_R(r)=\cosh^2 r+\big(a(\log(r/R))-1\big)r^2 .
+\end{equation}
+This gives a metric $\gbar$ equal to $\gzero$ outside $r<R$. The change is smooth at $S$ since its coefficient there is a constant times $r^2$. Choose a smooth profile $\chi$ on $[0,\infty)$ equal to $x^4$ for $x\le1$, strictly positive for $x>0$ and constant for $x\ge2$. Put
+\begin{equation}\label{eq:family}
+       \rho=R^4\chi(r/R),\qquad g_t=e^{2t\rho}\gbar,\qquad 0\le t\le1 ,
+\end{equation}
+extending $\rho$ by the same constant value it has at $2R$. Thus $\rho^{-1}(0)=S$. It has zero first and second derivatives there, so varying $t$ will leave the curvature along $S$ unchanged.
+
+Set $r_b=R e^{s_b}$ and $\Omega=\{r<r_b\}$. On this smaller tube write
+\begin{equation}\label{eq:B}
+     B_t=e^{2tr^4}F_R,\qquad V_t=B_t^{-1},\qquad A_t=e^{-2tr^4}.
+\end{equation}
+Here $B_t$ is the horizontal metric coefficient and $A_t$ the inverse radial coefficient.
+
+\begin{lemma}\label{lem:shape}
+For all sufficiently small $R$, uniformly in $t\in[0,1]$, there is a unique $r_*(t)\in(0,r_b)$ at which $V_t=1$. The crossing is simple, with $V_t<1$ on $(0,r_*)$ and $V_t>1$ on $(r_*,r_b]$. At the core,
+\[
+               V_t(r)=1-\tfrac94r^2+O(r^4).
+\]
+For fixed such $R$ there are $r_c<r_b$ and $\eta>0$, independent of $t$, such that $V_t\ge1+\eta$ on $[r_c,r_b]$.
+\end{lemma}
+\begin{proof}
+On $s=\log(r/R)\le s_b$ one has
+\[
+            \frac{B_t(r)-1}{r^2}=a(s)+O(r^2),
+\]
+with the same error bound after one $s$ derivative. On this half-line $a$ has just one zero, with negative derivative. It is bounded away from zero off a small interval about that point, where the derivative stays strictly negative. The expansion preserves both facts for small $R$. On a closed terminal interval of the plateau the left side is at most $-1/2$, so inversion gives the asserted collar. The expansion at zero follows from the first constant value of $a$.
+\end{proof}
+
+\section{Domination on the entire unit bundle}\label{sec:ph}
+
+We use partial hyperbolicity in the following sense. There is a continuous invariant splitting $TX=E^{ss}\oplus E^c\oplus E^{uu}$, with the flow direction in $E^c$, and constants $C>0$, $0<\beta<\alpha$ such that for $s\ge0$
+\begin{equation}\label{eq:ph}
+ \begin{split}
+ \|DG^s|_{E^{ss}}\|,\ \|DG^{-s}|_{E^{uu}}\|&\le Ce^{-\alpha s},\\
+ \|DG^{\pm s}|_{E^c}\|&\le Ce^{\beta s}.
+ \end{split}
+\end{equation}
+The two outer bundles will be lines. Although the metrics approach $\gzero$ in $C^1$, the second derivatives of the perturbation stay of order one near the core. We therefore estimate the derivative of the flow on a fixed time interval.
+
+\begin{proposition}\label{prop:ph}
+For sufficiently small $R$, every metric in \eqref{eq:family} has a partially hyperbolic geodesic flow satisfying \eqref{eq:ph}, uniformly in $t$. None of these flows is Anosov.
+\end{proposition}
+
+\subsection{Reference splitting and estimates for Jacobi fields}
+
+For each metric the restriction $\theta$ of the canonical one-form to the unit cosphere is contact. The vector field $X_H$ of $H=|\xi|_g^2/2$ satisfies $\theta(X_H)=1$ and $\dd\theta(X_H,\cdot)=0$ there. Thus $G^s$ is its Reeb flow. On the unit tangent bundle the Levi-Civita connection identifies $\ker\theta$ at $v$ with data $(Y,Z)\in v^\perp\oplus v^\perp$ of a perpendicular Jacobi field. In a parallel frame the differential solves
+\begin{equation}\label{eq:jac}
+             Y'=Z,\qquad Z'=-K(s)Y,\qquad K(s)=R_g(\,\cdot\,,\dot\gamma)\dot\gamma .
+\end{equation}
+
+For $\gzero$ there are two distinguished lines $L^\pm=\R(Jv,\pm2Jv)$ and a complementary space $W$ of data perpendicular to $Jv$ in both components. Make these summands orthogonal, taking the displayed generators to have unit norm and setting
+\[
+        |(Y,Z)|_W^2=c^2|Y|^2+|Z|^2,\qquad c=\sqrt{5/2}<2.
+\]
+For the other metrics use the same reference splitting by normalizing $v$ in $\gzero$ and transporting its $\gzero$-orthogonal space isometrically to $v^{\perp_{g_t}}$. For example, take the isometric part of the orthogonal projection in its polar decomposition. These identifications approach the identity uniformly. They are used only to describe the data at the endpoints of an orbit segment.
+
+In variables $(cY,Z)$ a symmetric block $K_0(s)$ with $\|K_0(s)\|\le c^2$ gives a generator
+\[
+                   \begin{pmatrix}0&cI\\-K_0(s)/c&0\end{pmatrix}
+\]
+of norm at most $c$. Its transfer and inverse transfer over a unit interval have norm at most $e^c$, even when the eigenspaces of $K_0$ rotate.
+
+\begin{lemma}\label{lem:transfer}
+In the reference splitting $L^+\oplus W\oplus L^-$, the time-one contact differential has the form
+\begin{equation}\label{eq:block}
+       \operatorname{diag}(e^2,T,e^{-2})+\mathcal E,\qquad
+       \|T\|,\ \|T^{-1}\|\le e^c,\qquad
+       \sup_{t,v}\|\mathcal E\|\longrightarrow0\quad(R\downarrow0).
+\end{equation}
+The scalar entries refer to the chosen generators at the two endpoints.
+\end{lemma}
+\begin{proof}
+In fixed bundle charts write $q$ for coordinates on $S$ and $y$ for orthonormal normal coordinates, so $r=|y|$. Before the conformal change the perturbation is exactly $f_R(y)\pi^*g_S$, where
+\[
+              f_R(y)=r^2\big(a(\log(r/R))-1\big).
+\]
+Its size and those of its first and second derivatives are respectively $O(R^2),O(R),O(1)$. The conformal change contributes $O(R^2)$ in $C^2$. The only terms in the second derivatives of the metric difference that need not vanish uniformly are
+\begin{equation}\label{eq:jet}
+     \partial_{y_i}\partial_{y_j}f_R\,(g_S)_{\alpha\beta}
+\end{equation}
+in the tangential components $\alpha,\beta$. In particular the curvature is uniformly bounded.
+
+Consider a sequence $R\downarrow0$ with arbitrary parameters and initial data. After taking a subsequence, the initial vectors, normalized in $\gzero$, converge. On $[0,1]$ the geodesics converge in $C^1$ to a $\gzero$-geodesic $\gamma_0$ and parallel frames with convergent initial data converge uniformly. Indeed the Christoffel symbols converge uniformly and the limiting equations are smooth. We distinguish two cases.
+
+\emph{The limiting geodesic is not contained in $S$.}
+Its intersections with $S$ are isolated, since an accumulation would give a tangent vector to the totally geodesic surface. At every other time the curvature matrices converge to those of $\gzero$. The uniform bound gives $L^1$ convergence, which implies convergence of the fundamental matrices by the integral equation for \eqref{eq:jac}. The symmetric differential has precisely the stated factors on the lines, and its remaining curvature block is $-I$.
+
+\emph{The limiting geodesic lies in $S$.}
+Choose parallel frames limiting to the parallel splitting into $J\dot\gamma_0$ and the normal space of $S$. The change in the curvature operator, up to a uniform $o(1)$, is supported on the normal block. There it is $-\tfrac12\operatorname{Hess}_y f_R$. Indeed, in the second derivative terms of the curvature tensor with two tangent velocities and two normal test vectors only the term $-\tfrac12\partial_{y_i}\partial_{y_j}g_{\alpha\beta}$ from \eqref{eq:jet} remains. The contraction of $g_S$ with the limiting velocities is one. Replacing the frames and velocities by their limits costs $o(1)$ since the second derivatives are bounded. Terms quadratic in first derivatives converge uniformly.
+
+After adding the original $-I$, the leading normal eigenvalues in spherical and radial directions are, respectively,
+\begin{equation}\label{eq:hess}
+       -a-\tfrac12a',\qquad
+       -a-\tfrac32a'-\tfrac12a'' .
+\end{equation}
+These follow by using $f_R'/r$ and $f_R''$ for the radial Hessian. At $r=0$ both expressions have the same limit. By \eqref{eq:profile} their absolute values are at most $47/20<5/2$. Hence in these frames the full curvature operator is $\operatorname{diag}(-4,K_0(s))+o(1)$ with $\|K_0(s)\|\le5/2$. No convergence of the radial axes is needed. Variation of constants changes the unit-time transfer by $o(1)$ upon deleting this error. The two endpoint splittings converge to the indicated parallel splitting, giving \eqref{eq:block} also in this case.
+
+If the uniform conclusion failed, a sequence with distance bounded below from the indicated block maps would admit one of the preceding subsequences. This proves the lemma.
+\end{proof}
+
+\subsection{Invariant bundles and a bounded Jacobi field}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ph}]
+We detail how \eqref{eq:block} gives invariant bundles since the reference directions need not themselves be invariant. The block models have uniformly bounded inverses, so the inverse maps have the corresponding approximation with the two lines interchanged. Separate $L^+$ from $W\oplus L^-$. Write a time-one matrix in this splitting as
+$\left(\begin{smallmatrix}P&Q\\ U&V\end{smallmatrix}\right)$.
+For a linear graph $L$ over $L^+$ its image has slope
+\[
+                \mathcal T(L)=(U+VL)(P+QL)^{-1}.
+\]
+Let $\epsilon$ bound the error in \eqref{eq:block}. For $\|L\|\le b=1/3$ the image norm is bounded by
+\[
+            B=\frac{\epsilon+(e^c+\epsilon)b}{e^2-\epsilon(1+b)}.
+\]
+Subtracting the graph equations for two slopes gives Lipschitz constant at most
+$(e^c+\epsilon+\epsilon B)/(e^2-\epsilon(1+b))$. For small $\epsilon$ we have $B<b$ and the latter constant is less than one. The graph map on continuous sections, using the inverse base map to evaluate the incoming section, is a contraction. Its fixed line $E^{uu}$ approaches $L^+$ uniformly since the image of the zero section is $O(\epsilon)$.
+
+Apply the same argument to the transposed maps over the inverse base map. The annihilators of the resulting covector lines form an invariant hyperplane close to $W\oplus L^-$. Applying both arguments to the inverse differential yields $E^{ss}$ and an invariant hyperplane close to $L^+\oplus W$. The intersection of the two hyperplanes is a bundle close to $W$ and complementary to the two lines together. Add the flow direction to this intersection to form $E^c$.
+
+Choose $c<\beta<\alpha<2$. Uniform closeness to the block maps and their inverses gives the time-one bounds in \eqref{eq:ph} with $C=1$ for sufficiently small $R$, in the adapted norm with the flow vector orthogonal and of length one. Iteration gives the integer-time bounds. The splitting is flow invariant. Indeed transporting the lines and hyperplanes for a sufficiently short time gives time-one invariant graphs still inside the uniqueness neighborhoods, by compactness and continuity. They must coincide with the original graphs. Iterating short times gives invariance for all times, and the bounded curvature estimate on $[0,1]$ gives \eqref{eq:ph}.
+
+To see the failure of the Anosov property, let $r_0\in(0,r_*)$ be a maximum of $B_t$ on $[0,r_*]$, which exists by Lemma~\ref{lem:shape}. Lift a geodesic of $S$ horizontally with parallel normal direction at radius $r_0$ and base speed $B_t(r_0)^{-1/2}$. This is a unit geodesic of $g_t$. In fact the energy integrand in the tube is the sum of $B_t(r)|\dot q|_{g_S}^2/2$, a radial kinetic term and a quadratic form in the covariant angular velocity. The last two terms have zero first variation on this lift, and the first has zero first variation by $B_t'(r_0)=0$ and the geodesic equation on $S$.
+
+Rotating the parallel normal direction by $e^{i\varphi}$ gives a variation through such geodesics. Its Jacobi field is perpendicular and has constant positive length $e^{tr_0^4}\sinh r_0\cosh r_0$. The derivative is bounded as well, since the rotation field is smooth on the compact level $r=r_0$. These nonzero contact data stay bounded in both time directions. For an Anosov Reeb flow the stable and unstable bundles lie in $\ker\theta$ by invariance of $\theta$ and contraction, and together span it. Their uniform transversality and exponential estimates exclude such data.
+\end{proof}
+
+\subsection{Exponents and entropy on the surface}
+
+\begin{lemma}\label{lem:rates}
+Every invariant probability $\nu$ carried by $S^*S$ satisfies $\HK(\nu)\le2$ and $D_\nu=3m-1$.
+\end{lemma}
+\begin{proof}
+The first jet of $g_t$ on $S$ agrees with that of $\gzero$. Thus $S$ is still totally geodesic, with the same induced metric and parallel splitting along its geodesics. Formula \eqref{eq:jet} at $y=0$ gives the exact normal curvature block $-I-(9/4-1)I=-9I/4$. The tangent block on $Jv$ is $-4$ and the mixed blocks vanish. In parallel frames the Jacobi equations split into scalar equations $Y''=b^2Y$ with $b=2$ or $3/2$. The graphs $Z=\pm bY$ have factors $e^{\pm bs}$ under time $s$. Consequently
+\[
+                D_\nu=2+\tfrac32(2m-2)=3m-1.
+\]
+The restriction to $S^*S$ is the geodesic flow of $(S,g_S)$, whose only positive exponent is $2$. The inclusion is a measure conjugacy onto its image. Applying Ruelle's inequality \cite{Ru} to the restricted time-one map gives $\HK(\nu)\le2$.
+\end{proof}
+
+\section{The Dirichlet problem in the tube}\label{sec:radial}
+
+Fix $R$ satisfying Lemma~\ref{lem:shape} and Proposition~\ref{prop:ph} for the rest of the proof. All constants may depend on this choice. Choose a sequence of positive frequencies $h^{-1}\to\infty$ of $S$ and corresponding real normalized eigenfunctions $\phi_h$,
+\[
+              -h^2\Delta_{g_S}\phi_h=\phi_h .
+\]
+Here $h$ initially sets the tangential frequency. The frequency on $M$ will be recovered at the end.
+
+\subsection{Separation in a normal bundle}
+
+The volume density on $\Omega$ relative to $\dd\vol_{g_S}\,\dd r\,\dd\omega$, where $\dd\omega$ is round sphere area, is
+\begin{equation}\label{eq:p}
+       p_t(r)=e^{dt r^4} F_R(r)\sinh^{k-1}r\,\cosh r .
+\end{equation}
+The two horizontal dimensions supply the factor $F_R$, while the angular direction $J\omega$ supplies the extra $\cosh r$. In particular $p_t/r^{k-1}$ extends as a positive smooth even function near zero. Define
+\[
+       \mathcal J_h v(q,r,\omega)
+             =|\mathbb S^{k-1}|^{-1/2}\phi_h(q)v(r).
+\]
+This is an isometry from $L^2((0,r_b),p_t\,\dd r)$ to its range in $L^2(\Omega,g_t)$.
+
+\begin{lemma}\label{lem:channel}
+The range of $\mathcal J_h$ reduces the Dirichlet Laplacian on $\Omega$. The induced operator for $-h^2\Delta_{g_t}$ is
+\begin{equation}\label{eq:L}
+        L_{h,t}v=-h^2p_t^{-1}(p_t A_t v')'+V_t v .
+\end{equation}
+It has compact resolvent and simple eigenvalues, with Dirichlet condition at $r_b$ and the regular radial realization at the core.
+\end{lemma}
+\begin{proof}
+In a local unitary frame the horizontal derivative is a base derivative plus an infinitesimal unitary rotation of the sphere. Such rotations preserve $\dd\omega$. In the energy pairing of $\mathcal J_h v$ with a smooth test function the angular derivative of the first factor vanishes, and averaging the horizontal derivative of the test function over the sphere gives the base derivative of its average. Integrating on $S$ against $\phi_h$ now gives the factor $h^2 h^{-2} B_t^{-1}=V_t$. The radial term gives $A_t$.
+
+More explicitly, if $w=\mathcal J_h^*u$ is the projection coefficient of the test function, the pairing is
+\[
+   h^2\int_\Omega \langle\dd(\mathcal J_h v),\dd\bar u\rangle_{g_t}\,\dd\vol_{g_t}
+       =\int_0^{r_b}\big(h^2 A_t v'\bar w'+V_t v\bar w\big)p_t\,\dd r .
+\]
+Spherical averaging preserves smoothness at the core, as follows by averaging in Cartesian fibers. The projection preserves the Dirichlet form domain by the displayed orthogonality and density. This proves reduction and \eqref{eq:L}. We use the radial form on the full disk, with no artificial boundary at $r=0$. Compactness follows from the Dirichlet embedding on $\Omega$, and eigenfunctions are smooth across the core by elliptic regularity. At the regular endpoint $r_b$ the value is zero and the derivative determines the solution on $(0,r_b]$. This gives simplicity.
+\end{proof}
+
+\subsection{A level near the maximum and a forbidden collar}
+
+\begin{lemma}\label{lem:cutoff}
+For each $t$ and all sufficiently small $h$ in the chosen sequence, $L_{h,t}$ has an eigenvalue $e$ with $|e-1|\le C h$. For any normalized eigenpair $(e,v)$ with $|e-1|\le\eta/4$ there is a normalized smooth function $u$ on $M$, obtained by cutting off $\mathcal J_h v$, such that
+\begin{equation}\label{eq:quasi}
+          \|(-h^2\Delta_{g_t}-e)u\|_2\le C e^{-\gamma/h}
+\end{equation}
+for some $\gamma>0$. The constants are uniform in $t$.
+\end{lemma}
+\begin{proof}
+Take a nonzero smooth radial bump $\zeta$ on $\R^k$ supported in the unit ball and use its radial profile at $r/\sqrt h$. Its squared norm is comparable to $h^{k/2}$. On its support $V_t-1=O(h)$, and $p_t'/p_t=(k-1)/r+O(r)$. Since $\zeta'(0)=0$, the radial second derivative and $r^{-1}$ times the first derivative of the scaled bump are $O(h^{-1})$. Hence \eqref{eq:L} gives residual $O(h)$ at energy one after normalization. The spectral theorem yields the desired eigenvalue.
+
+For the second assertion choose a Lipschitz weight $\psi$ equal to zero on $[0,r_c]$, increasing to a positive constant before $r_b$, with $A_t|\psi'|^2\le\eta/4$. Testing \eqref{eq:L} against $e^{2\psi/h}\bar v$ and taking real parts gives
+\[
+ \int_0^{r_b}\!\left(h^2 A_t |(e^{\psi/h}v)'|^2+
+ (V_t-e-A_t|\psi'|^2)|e^{\psi/h}v|^2\right)p_t\,\dd r=0 .
+\]
+On $[r_c,r_b]$ the coefficient of the second term is at least $\eta/2$. Its negative part is supported where $\psi=0$ and has bounded integral against $|v|^2p_t\,\dd r$. Thus on a terminal collar $[r_1,r_b]$ where $\psi$ is a positive constant we have
+\begin{equation}\label{eq:collar}
+           \int_{r_1}^{r_b} (|v|^2+h^2|v'|^2)p_t\,\dd r
+                         \le C e^{-2\gamma/h}.
+\end{equation}
+Take a smooth cutoff equal to one up to $r_1$ and zero near $r_b$. The commutator of \eqref{eq:L} with this cutoff involves only $v,v'$ with bounded coefficients times $h^2$ on the collar. Extend by zero and normalize to obtain \eqref{eq:quasi}.
+\end{proof}
+
+\subsection{Why the radial mass concentrates}
+
+At energy one the classical radial speed on the allowed interval is $2\sqrt{A_t(1-V_t)}$. A trajectory reaches the simple turning point in finite time but spends infinite time approaching the core. The following multiplier argument derives the corresponding density directly and rules out a mass at the turning point.
+
+\begin{proposition}\label{prop:mass}
+Fix $t$. For any normalized radial eigenpairs with $h\to0$ and $e\to1$,
+\begin{equation}\label{eq:mass}
+      |v|^2p_t\,\dd r\rightharpoonup\delta_0
+      \quad\text{on }[0,r_b],\qquad
+      \int_0^{r_b}\rho |v|^2p_t\,\dd r\longrightarrow0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppress $t$ and take $v$ real, as is possible by simplicity. Write $w=p^{1/2}v$. On every compact subinterval of $(0,r_b)$ we have
+\[
+      -h^2(Aw')'+(V+h^2 W)w=ew,\qquad
+      W=(A\ell)'+A\ell^2,\qquad \ell=p'/(2p).
+\]
+Only local smoothness of $W$ will be used. The energy form bounds $h w'$ in $L^2$ on compact subintervals. Along a subsequence let $\sigma$ be a weak limit of $w^2\,\dd r$ on $[0,r_b]$ and $\tau$ a local weak limit of $h^2(w')^2\,\dd r$ in the interior. Multiplication by a compactly supported smooth function times $w$ and integration by parts give
+\begin{equation}\label{eq:kin}
+                  A\,\dd\tau=(1-V)\,\dd\sigma
+             \qquad\text{on }(0,r_b).
+\end{equation}
+Indeed the term involving the derivative of the test function is $O(h)$. Positivity excludes mass on $(r_*,r_b)$, and \eqref{eq:collar} excludes the endpoint $r_b$.
+
+For $b\in C_c^\infty((0,r_b))$, multiply the equation by $2bw'+b'w$ and integrate. The energy term integrates to zero and the remaining identity is
+\[
+  \int (2Ab'-A'b)h^2(w')^2\,\dd r
+    =\int\left(b(V'+h^2W')+\tfrac{h^2}{2}(Ab'')'\right)w^2\,\dd r .
+\]
+With $f=1-V$, passage to the limit using \eqref{eq:kin} yields
+\begin{equation}\label{eq:transport}
+       \int\big(2fb'+(f'-fA'/A)b\big)\,\dd\sigma=0 .
+\end{equation}
+On $I=(0,r_*)$ the integrand equals $2\sqrt{Af}\,(b\sqrt{f/A})'$. As $b$ ranges over $C_c^\infty(I)$ so does $b\sqrt{f/A}$. Thus $\sqrt{Af}\,\dd\sigma$ has distributional derivative zero on this connected interval, and
+\[
+                  \dd\sigma=C_0\,\frac{\dd r}{\sqrt{A(r)f(r)}}\quad\text{on }I .
+\]
+Since $\sqrt{Af}\sim 3r/2$ as $r\downarrow0$, finiteness forces $C_0=0$. The only possible interior mass is now an atom at $r_*$. Taking $b(r_*)=1$ in \eqref{eq:transport} gives $f'(r_*)\sigma(\{r_*\})=0$, and $f'(r_*)\ne0$. The probability $\sigma$ is therefore $\delta_0$. This argument applies to every subsequence and never uses the conjugated equation at the singular endpoint. Continuity of $\rho$ gives the second assertion.
+\end{proof}
+
+\section{Comparing two moving spectra}\label{sec:spectra}
+
+The spectral theorem applied to \eqref{eq:quasi} guarantees an eigenvalue nearby. A cluster of many levels could still distribute the quasimode among many eigenvectors. We avoid estimating the dimension of this cluster. Instead, the derivative of each exact level will measure its eigenfunctions' mass away from $S$. We first prove a comparison estimate that uses only the ordered eigenvalues.
+
+For a fixed tangential scale $h$ let
+\[
+ E_1(t)\le E_2(t)\le\cdots,\qquad
+ e_1(t)\le e_2(t)\le\cdots
+\]
+be the eigenvalues, counted with multiplicity, of $-h^2\Delta_{g_t}$ on $M$ and of $L_{h,t}$, respectively. In each list retain the initial segment of indices whose levels attain a value at most $2$ somewhere in $[0,1]$. Dependence on $h$ is suppressed.
+
+\subsection{Variation bounds without spectral gaps}
+
+\begin{lemma}\label{lem:bv}
+Each initial segment has length $O(h^{-d})$ and the retained levels are uniformly bounded. Writing $b_i$ for either list, its retained levels are Lipschitz and their almost everywhere derivatives satisfy
+\begin{equation}\label{eq:bv}
+               \|b_i'\|_\infty\le C,\qquad
+               \Var_{(0,1)} b_i'\le C i .
+\end{equation}
+Here variation is the total mass of the distributional derivative in absolute value. All constants are independent of $h$.
+\end{lemma}
+\begin{proof}
+The Rayleigh quotients in the original function spaces at any two parameters are comparable by fixed constants, since the metric and volume ratios are uniformly bounded above and below. This comparison also holds on the channel, whose functions have the same product form for all $t$. The min--max principle bounds the retained levels by a fixed constant at every $t$. The Weyl bound at $t=0$ gives $O(h^{-d})$ global levels in this range. Extension by zero embeds the channel Dirichlet form domain into $H^1(M)$ with the same Rayleigh quotient, giving the same count bound for the channel.
+
+For variation estimates identify $L^2(g_t)$ with $L^2(\gbar)$ by multiplication by $e^{dt\rho/2}$. In this fixed space the quadratic form becomes
+\begin{equation}\label{eq:fixed}
+ Q_t(u)=h^2\int e^{-2t\rho}
+       \left|\dd u-\tfrac d2 t u\,\dd\rho\right|_{\gbar}^2\,\dd\vol_{\gbar}.
+\end{equation}
+This holds also on $\Omega$ with Dirichlet data. The multiplier is radial there and preserves the channel. Both form domains are fixed. For $j=1,2$ and $h\le1$, differentiation gives
+\[
+             |\partial_t^j Q_t(u)|\le C(Q_t(u)+\|u\|^2).
+\]
+Integration of the first inequality and min--max give the uniform Lipschitz estimate for the bounded levels.
+
+Write $S_i=\sum_{j=1}^i b_j$ and $S_0=0$. The sum $S_i(t)$ is the minimum of $\sum_{j=1}^iQ_t(u_j)$ over orthonormal $i$-tuples in the form domain. Indeed in an eigenbasis the resulting weights belong to $[0,1]$ and sum to $i$, so filling the lowest $i$ positions minimizes the sum. Freeze a minimizing tuple at $t$ and use it as a competitor at $t\pm s$. Its summed energy is $O(i)$ throughout the parameter interval by the first derivative bound. The second derivative bound now gives
+\[
+               S_i(t+s)+S_i(t-s)-2S_i(t)\le Ci s^2 .
+\]
+Consequently $S_i(t)-Ci t^2/2$ is concave, by continuity and midpoint concavity. It is Lipschitz with constant $O(i)$, so its monotone derivative has variation $O(i)$. Adding back the quadratic and subtracting the corresponding estimate for $S_{i-1}$ proves \eqref{eq:bv}.
+\end{proof}
+
+\begin{lemma}\label{lem:clip}
+If $F$ is Lipschitz on $[0,1]$ with derivative of bounded variation, then for $\delta>0$
+\begin{equation}\label{eq:clip}
+       \int_{\{|F|<\delta\}} |F'|^2\,\dd t
+          \le\delta\big(2\|F'\|_\infty+\Var_{(0,1)}F'\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $w=\max(-\delta,\min(F,\delta))$. This function is absolutely continuous and $w'=\mathbf 1_{\{|F|<\delta\}}F'$ almost everywhere, since $F'$ vanishes almost everywhere on each level set. Integration by parts gives
+\[
+        \int_0^1 w'F'\,\dd t
+        =w(1)F'(1-)-w(0)F'(0+)-\int_{(0,1)} w\,\dd F' .
+\]
+Use the one-sided traces of the bounded variation representative and $|w|\le\delta$.
+\end{proof}
+
+\begin{proposition}\label{prop:select}
+Choose tangential scales $h_j\le2^{-j}$ and set $\delta_j=h_j^{3d+4}$. For almost every fixed $t\in(0,1)$ all ordered levels on this sequence are differentiable at $t$, and for all sufficiently large $j$ every retained pair satisfies
+\begin{equation}\label{eq:select}
+             |E_i(t)-e_\ell(t)|<\delta_j
+       \quad\Longrightarrow\quad
+             |E_i'(t)-e_\ell'(t)|\le h_j .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each fixed ordered level is Lipschitz by the argument of Lemma~\ref{lem:bv}, with a constant allowed to depend on the index for levels outside the retained list. Discard the countable union of exceptional differentiability sets. For one retained pair \eqref{eq:clip} and \eqref{eq:bv} bound the measure of the set with $|E_i-e_\ell|<\delta$ and $|E_i'-e_\ell'|>h$ by
+\[
+                  C\delta h^{-2}(1+i+\ell)\le C\delta h^{-d-2}.
+\]
+There are at most $Ch^{-2d}$ pairs. The union has measure at most $C\delta h^{-3d-2}$, which at the indicated scales is $Ch_j^2$. The sum is finite, so Borel--Cantelli gives \eqref{eq:select}. In particular the radial index can be chosen after fixing $t$.
+\end{proof}
+
+\subsection{What a slope measures}
+
+\begin{lemma}\label{lem:slope}
+At a parameter where the ordered levels are differentiable, let $\lambda$ be a level of either problem. Let $u$ be any corresponding unit eigenfunction in the original metric, using the product eigenfunction for the channel. Then the derivative of each index at that level is
+\begin{equation}\label{eq:slope}
+  \lambda'=-2\lambda\int\rho |u|^2\,\dd\vol_{g_t}
+       +\frac{d-2}{2}h^2\int(\Delta_{g_t}\rho)|u|^2\,\dd\vol_{g_t}.
+\end{equation}
+The integrals are on $M$ or $\Omega$ as appropriate.
+\end{lemma}
+\begin{proof}
+Use the fixed space of \eqref{eq:fixed} and let $a$ be the number of strictly lower eigenvalues, counted with multiplicity. For $S_{a+1}$ freeze an orthonormal basis of the lower space and any unit vector from the eigenspace in question. The resulting smooth sum of forms is an upper bound touching the differentiable $S_{a+1}$ at $t$, so their derivatives agree. Subtract the analogous equality for $S_a$. The derivative of the form on this vector is therefore $b_{a+1}'(t)$, independently of the vector. Freezing the lower space together with any $j$ orthonormal vectors of the eigenspace similarly gives $S_{a+j}'-S_a'=j b_{a+1}'$. All the ordered slopes in the cluster coincide.
+
+Returning to the moving volume, differentiating the energy and normalization gives
+\[
+        \lambda'=(d-2)h^2\int \rho|\nabla u|^2\,\dd\vol_{g_t}
+                         -d\lambda\int\rho |u|^2\,\dd\vol_{g_t}.
+\]
+Indeed the energy density for a fixed function scales by $e^{(d-2)t\rho}$ and the mass density by $e^{dt\rho}$. For a direct calculation, freeze $u$ in the Rayleigh quotient in the original coordinates. The change of vector under the fixed-space identification gives zero first variation of that quotient at an eigenvector. Testing the eigenvalue equation against $\rho u$ and taking real parts gives
+\[
+ h^2\int\rho|\nabla u|^2\,\dd\vol_{g_t}
+   =\lambda\int\rho|u|^2\,\dd\vol_{g_t}
+       +\tfrac{h^2}{2}\int(\Delta_{g_t}\rho)|u|^2\,\dd\vol_{g_t}.
+\]
+The product state solves the full Dirichlet equation by Lemma~\ref{lem:channel}, and its zero trace removes the boundary term. Substitution proves \eqref{eq:slope}.
+\end{proof}
+
+\section{Exact eigenfunctions for one metric}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose the sequence of tangential scales as in Proposition~\ref{prop:select}. Fix one $t$ in the full-measure set given there and set $g=g_t$. For each $j$ take a radial level $e_{\ell_j}(t)$ from Lemma~\ref{lem:cutoff} within $C h_j$ of one. By Proposition~\ref{prop:mass} and Lemma~\ref{lem:slope},
+\[
+                   e_{\ell_j}'(t)\longrightarrow0 ,
+\]
+since $\Delta_g\rho$ is bounded on the fixed manifold. The spectral theorem applied to \eqref{eq:quasi} gives a global level $E_{i_j}(t)$ with
+\[
+          |E_{i_j}(t)-e_{\ell_j}(t)|
+                     \le C e^{-\gamma/h_j}< h_j^{3d+4}
+\]
+for all sufficiently large $j$. Both levels are then retained. By \eqref{eq:select} we have $E_{i_j}'(t)\to0$, while $E_{i_j}(t)\to1$. A second application of \eqref{eq:slope} gives
+\begin{equation}\label{eq:globalmass}
+               \int_M \rho |u_j|^2\,\dd\vol_g\longrightarrow0
+\end{equation}
+for any normalized eigenfunction at $E_{i_j}(t)$. Choose $u_j$ real. With $\widetilde h_j=h_j/\sqrt{E_{i_j}(t)}\sim h_j$ we have $-\widetilde h_j^{\,2}\Delta_g u_j=u_j$ exactly.
+
+For completeness, semiclassical compactness and the eigenfunction equation give subsequential limits which are invariant probabilities on $S^*M$ \cite{Z}. In detail, elliptic localization cuts off the sequence to any neighborhood of $|\xi|_g^2=1$ with vanishing $L^2$ error. Positivity in the limit and normalization give a probability there. Taking the expectation of the commutator of $-\widetilde h_j^{\,2}\Delta_g/2$ with a test operator and dividing by $\widetilde h_j/i$ gives
+\[
+                      \int\{|\xi|_g^2/2,a\}\,\dd\mu=0,
+\]
+which is invariance. The projection to $M$ is the weak limit of the spatial probabilities along the same subsequence.
+
+By \eqref{eq:globalmass} this projection is carried by $S$, the zero set of the nonnegative function $\rho$. The support of $\mu$ is invariant, so the base geodesic through each of its points stays in $S$. Its velocity is therefore tangent to $S$. We have proved $\supp\mu\subset S^*S$ for every such limit. Lemma~\ref{lem:rates} gives \eqref{eq:main} and the stated exponents, and Proposition~\ref{prop:ph} supplies the global dynamical assertions.
+\end{proof}
+
+\paragraph{Finite checks.}
+The companion program uses exact arithmetic to test \eqref{eq:hess} at the corners of the derivative bounds, the graph estimates at sampled errors, and the multiplier identity leading to \eqref{eq:transport} on polynomials. It also checks \eqref{eq:clip} for piecewise affine functions on a finite grid and a four-vertex analogue of \eqref{eq:slope}. The geometry, the existence and selection of eigenfunctions, and the limiting and entropy arguments are proved analytically above.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{CdVP}
+\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem[AKN]{AKN}
+N.~Anantharaman, H.~Koch and S.~Nonnenmacher,
+\doi{10.1007/978-90-481-2810-5_1}{Entropy of eigenfunctions},
+in \emph{New Trends in Mathematical Physics}, V.~Sidoravicius (ed.),
+Springer, Dordrecht, 2009, 1--22.
+
+\bibitem[AN]{AN}
+N.~Anantharaman and S.~Nonnenmacher,
+\doi{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem[ADM]{ADM}
+J.~Athreya, S.~Dyatlov and N.~Miller,
+\doi{10.1007/s00039-025-00717-x}{Semiclassical measures for complex hyperbolic quotients},
+\emph{Geom. Funct. Anal.} \textbf{35} (2025), no.~4, 979--1050.
+
+\bibitem[BHC]{BHC}
+A.~Borel and Harish-Chandra,
+\doi{10.2307/1970210}{Arithmetic subgroups of algebraic groups},
+\emph{Ann. of Math.} (2) \textbf{75} (1962), no.~3, 485--535.
+
+\bibitem[CP]{CP}
+F.~Carneiro and E.~Pujals,
+\doi{10.1016/j.anihpc.2013.07.009}{Partially hyperbolic geodesic flows},
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} \textbf{31} (2014), no.~5, 985--1014.
+
+\bibitem[CdVP]{CdVP}
+Y.~Colin de Verdi\`ere and B.~Parisse,
+\doi{10.1080/03605309408821063}{\'Equilibre instable en r\'egime semi-classique. I. Concentration microlocale},
+\emph{Comm. Partial Differential Equations} \textbf{19} (1994), nos.~9--10, 1535--1563.
+
+\bibitem[dJPR]{dJ}
+Y.~de Jesus, L.~P.~Pi\~neyr\'ua and S.~Roma\~na,
+\doi{10.1016/j.aim.2026.111308}{Partially hyperbolic geodesic flow via conformal deformation},
+\emph{Adv. Math.} \textbf{505} (2026), Paper No.~111308.
+
+\bibitem[EN]{EN}
+S.~Eswarathasan and S.~Nonnenmacher,
+\doi{10.5802/aif.3137}{Strong scarring of logarithmic quasimodes},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{67} (2017), no.~6, 2307--2347.
+
+\bibitem[H]{H}
+A.~Hassell, with an appendix by A.~Hassell and L.~Hillairet,
+\doi{10.4007/annals.2010.171.605}{Ergodic billiards that are not quantum unique ergodic},
+\emph{Ann. of Math.} (2) \textbf{171} (2010), no.~1, 605--618.
+
+\bibitem[PW]{PW}
+Q.~Peng and P.~Wu,
+\doi{10.5281/zenodo.25690664}{The half-Ruelle entropy bound on closed Anosov manifolds},
+preprint, Zenodo (2026).
+
+\bibitem[Ri]{Riv}
+G.~Rivi\`ere,
+\doi{10.1215/00127094-2010-056}{Entropy of semiclassical measures in dimension 2},
+\emph{Duke Math. J.} \textbf{155} (2010), no.~2, 271--335.
+
+\bibitem[Ru]{Ru}
+D.~Ruelle,
+\doi{10.1007/BF02584795}{An inequality for the entropy of differentiable maps},
+\emph{Bol. Soc. Brasil. Mat.} \textbf{9} (1978), no.~1, 83--87.
+
+\bibitem[Z]{Z}
+M.~Zworski,
+\doi{10.1090/gsm/138}{\emph{Semiclassical Analysis}},
+Graduate Studies in Mathematics, vol.~138, American Mathematical Society, Providence, RI, 2012.
+
+\end{thebibliography}
+\end{document}
