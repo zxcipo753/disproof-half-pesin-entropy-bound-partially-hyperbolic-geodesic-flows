@@ -159,7 +159,7 @@ def ordered_levels():
 
     for d in range(4, 52, 2):
         for j in range(1, 11):
-            h = Q(1, 2**j)
+            h = Q(1, j)
             delta = h**(3*d + 4)
             check("exceptional set exponents", delta*(h**(-d))**3/h**2 == h*h)
 
@@ -188,11 +188,47 @@ def slope_identity():
             check("conformal slope on a cycle", lhs == rhs, (u, rho, d))
 
 
+def extended_families():
+    # Section 7. Write s = sinh(r)^2. Check the circle coefficient
+    # before multiplying the angular energy by the conformal factor.
+    for s, z, excess in product((Q(1, 100), Q(1, 3), Q(1), Q(10)),
+                                range(-6, 7), range(6)):
+        y = z*z + excess
+        angular = (y - z*z)/s + z*z/(s*(1+s))
+        check("angular energy", angular == y/s - z*z/(1+s) >= 0)
+
+    # Section 8. t = tanh(u/2) gives rational C = cosh u, S = sinh u.
+    # Differentiate the shifted point C q + S n/2 in the ambient space.
+    for i in range(-49, 50):
+        t = Q(i, 50)
+        c, s = (1 + t*t)/(1 - t*t), 2*t/(1 - t*t)
+        b = 2*s/c
+        speed = c - b*s/2
+        check("magnetic conjugacy", abs(b) < 2 and c*c - s*s == 1
+              and speed*c == 1 and (4*c*speed, 2*s*speed) == (4, b))
+
+    # Section 9. Include zero, half-bound equality, and rates near two.
+    for d in range(4, 52, 2):
+        threshold = Q(2, d-2)
+        rates = {Q(i, 16) for i in range(32)} | {threshold, Q(1999, 1000)}
+        for kappa in sorted(rates):
+            D = 2 + (d-2)*kappa
+            ratio = 2/D
+            check("rate interval", Q(1, d-1) < ratio <= 1
+                  and (ratio < Q(1, 2)) == (kappa > threshold)
+                  and (ratio == Q(1, 2)) == (kappa == threshold)
+                  and (ratio == 1) == (kappa == 0))
+            upper = max(Q(1), kappa*kappa)
+            c2, eps = (upper + 4)/2, (4 - upper)/8
+            check("domination margin", upper + 2*eps < c2 < 4)
+
+
 def main():
     geometry()
     radial_multiplier()
     ordered_levels()
     slope_identity()
+    extended_families()
     for name, size in counts.items():
         print("{:>7}  {}".format(size, name))
     print("PASS: {} finite checks in {} groups.".format(sum(counts.values()), len(counts)))
