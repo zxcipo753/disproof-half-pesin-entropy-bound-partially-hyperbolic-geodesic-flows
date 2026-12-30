@@ -1,6 +1,6 @@
 # Failure of the half-Pesin entropy bound for quantum limits of partially hyperbolic geodesic flows
 
-Qian Peng and Peiwei Wu · December 28, 2026  
+Qian Peng and Peiwei Wu · December 29, 2026  
 Corresponding author · [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation metadata](CITATION.cff)
@@ -32,7 +32,7 @@ The arguments are analytic. The separate preprint on Anosov flows is cited only 
 
 ## Revision and reproduction
 
-The first-release date is December 28, 2026. Revision 1.1.0 identifies the limit and its entropy, adds the frequency and counting results, allows the full range of normal rates and arranges simple spectrum. The accompanying PDF incorporates the revised text by direct typesetting. A build from source may paginate differently.
+The first-release date is December 29, 2026. Revision 1.1.0 identifies the limit and its entropy, adds the frequency and counting results, allows the full range of normal rates and arranges simple spectrum. The accompanying PDF incorporates the revised text by direct typesetting. A build from source may paginate differently.
 
 The bibliography is included in the source. To build locally, run `tectonic main.tex`.
 
